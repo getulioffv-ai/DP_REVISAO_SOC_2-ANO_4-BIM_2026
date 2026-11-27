@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Caderno de estudos de Sociologia do 2º ano, 4º bimestre: cultura brasileira, indústria cultural, religião e pensamento sociológico no Brasil, com exercícios.">
+<title>Caderno de Sociologia 4º Bimestre</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: caderno de estudos. Barra fixa com as cinco unidades, coluna única de leitura (~66 caracteres),
+   termos-chave riscados com marca-texto, exercícios em blocos destacados no fim de cada unidade. */
+:root{
+  --paper:#F5F6FA; --surface:#FFFFFF; --ink:#16203A; --muted:#566080; --line:#D9DEEA;
+  --mark:#FFE066; --accent:#1E5631; --accent-soft:#E3F1E8;
+  --ok:#1B7550; --ok-bg:#E1F3EA; --bad:#B0352A; --bad-bg:#FBE8E5;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#10141F; --surface:#192032; --ink:#E7EAF4; --muted:#9BA5C0; --line:#2B3450;
+  --mark:#6A5A10; --accent:#6CCB92; --accent-soft:#18342A;
+  --ok:#6FD3A6; --ok-bg:#15362A; --bad:#FF9C91; --bad-bg:#43201C; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#10141F; --surface:#192032; --ink:#E7EAF4; --muted:#9BA5C0; --line:#2B3450;
+  --mark:#6A5A10; --accent:#6CCB92; --accent-soft:#18342A;
+  --ok:#6FD3A6; --ok-bg:#15362A; --bad:#FF9C91; --bad-bg:#43201C; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:44rem;margin-inline:auto}
+
+/* barra de navegação */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:60rem;margin-inline:auto;display:flex;align-items:center;gap:.75rem;padding-block:.55rem}
+.brand{font-family:var(--display);font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tabs{display:flex;gap:.25rem;overflow-x:auto;min-width:0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-family:var(--display);font-weight:500;font-size:.9rem;color:var(--muted);text-decoration:none;padding:.35rem .7rem;border-radius:999px;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+main{padding-block:2rem 4rem}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:700;margin-top:2.5rem}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.flow{display:flex;flex-direction:column;gap:1rem}
+.lede{font-size:1.2rem;line-height:1.5;color:var(--ink)}
+mark{background:linear-gradient(transparent 45%,var(--mark) 45%);color:inherit;padding:0 .1em;font-weight:600}
+.meta{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+blockquote{margin:0;padding-left:1rem;border-left:3px solid var(--accent);font-style:italic}
+blockquote cite{display:block;font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:.4rem;line-height:1.4}
+.note{background:var(--accent-soft);padding:.9rem 1rem;border-radius:6px;font-size:1rem}
+.note b{font-family:var(--display)}
+ul.plain{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.92rem;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+thead th{font-family:var(--display);border-bottom:2px solid var(--ink)}
+tbody th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500;width:7.5rem}
+
+/* início */
+.units{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.units li{border-top:1px solid var(--line)}
+.units li:last-child{border-bottom:1px solid var(--line)}
+.units a{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.75rem;align-items:baseline;padding:1rem .25rem;text-decoration:none;color:var(--ink)}
+.units a:hover h3{color:var(--accent)}
+.units .n{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.units p{font-size:.95rem;color:var(--muted);line-height:1.45;margin-top:.2rem}
+.units .prog{font-family:var(--mono);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.units .prog.done{color:var(--ok)}
+.steps{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+
+/* conceitos */
+details.term{border-bottom:1px solid var(--line)}
+details.term summary{cursor:pointer;font-family:var(--display);font-weight:700;padding:.6rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details.term summary::-webkit-details-marker{display:none}
+details.term summary::after{content:"ver";font-family:var(--mono);font-weight:400;font-size:.72rem;color:var(--muted)}
+details.term[open] summary::after{content:"ocultar"}
+details.term p{padding-bottom:.8rem;font-size:1rem}
+
+/* exercícios */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.1rem;display:flex;flex-direction:column;gap:.8rem}
+.ex .q{font-weight:600}
+.ex .ctx{font-size:1rem;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:.45rem}
+.opt{display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;text-align:left;font:inherit;font-size:.98rem;line-height:1.45;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.55rem .7rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt b{font-family:var(--mono);font-weight:500;color:var(--muted)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)}
+.opt.right b{color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong b{color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{font-size:.97rem;padding:.7rem .85rem;border-radius:6px}
+.fb.ok{background:var(--ok-bg)}
+.fb.no{background:var(--bad-bg)}
+.fb strong{font-family:var(--display)}
+textarea{width:100%;min-height:7.5rem;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.7rem;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.btn{font-family:var(--display);font-weight:500;font-size:.9rem;color:var(--paper);background:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:.45rem .95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.small{font-size:.85rem;color:var(--muted);line-height:1.45}
+.score{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.next{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);font-family:var(--display);font-weight:500}
+.next a{color:var(--accent);text-decoration:none}
+.next a:hover{text-decoration:underline}
+@media (max-width:30rem){ .units a{grid-template-columns:1.8rem 1fr} .units .prog{grid-column:2} .brand{display:none} }
+@media (prefers-reduced-motion:no-preference){ .opt,.tabs a{transition:background-color .15s,border-color .15s} }
+</style>
+
+</head>
+<body>
+<header class="bar gutter">
+  <div class="bar-in">
+    <a class="brand" href="#inicio">Caderno de Sociologia</a>
+    <nav class="tabs" aria-label="Unidades">
+      <a href="#inicio">Início</a>
+      <a href="#cultura">Cultura brasileira</a>
+      <a href="#massa">Indústria cultural</a>
+      <a href="#religiao">Cultura e religião</a>
+      <a href="#colonia">Até 1930</a>
+      <a href="#trinta">Geração de Trinta</a>
+    </nav>
+  </div>
+</header>
+
+<main class="gutter">
+
+<section class="view col flow" id="inicio">
+  <p class="eyebrow">Sociologia · 2º ano · 4º bimestre · Prof. Getulio Fidelis</p>
+  <h1>Do retrato da cultura à Geração de Trinta</h1>
+  <p class="lede">Este caderno reúne as cinco unidades da prova. Em cada uma você encontra a explicação do conteúdo, os <mark>conceitos-chave</mark> e exercícios com correção na hora: 20 questões no total.</p>
+
+  <ol class="units" id="unit-list">
+    <li><a href="#cultura"><span class="n">01</span><span><h3>Retratos da cultura brasileira</h3><p>Plural, mas não caótica: matrizes, imigrações, regionalismos e a ordem econômica.</p></span><span class="prog" data-prog="cultura"></span></a></li>
+    <li><a href="#massa"><span class="n">02</span><span><h3>Indústria cultural no Brasil e enraizamento</h3><p>Cultura de massas, publicidade, dependência, livros e a resistência do enraizamento.</p></span><span class="prog" data-prog="massa"></span></a></li>
+    <li><a href="#religiao"><span class="n">03</span><span><h3>Cultura e religião</h3><p>Perfil religioso, sincretismo, disputa pela fé e mídia de massa.</p></span><span class="prog" data-prog="religiao"></span></a></li>
+    <li><a href="#colonia"><span class="n">04</span><span><h3>O pensamento sociológico no Brasil até 1930</h3><p>Dos jesuítas à crise das oligarquias: como o Brasil foi pensado antes da Sociologia.</p></span><span class="prog" data-prog="colonia"></span></a></li>
+    <li><a href="#trinta"><span class="n">05</span><span><h3>A Geração de Trinta e a maioridade da Sociologia</h3><p>Freyre, Buarque de Holanda, Caio Prado, Missão Francesa, Furtado, Florestan e os dias de hoje.</p></span><span class="prog" data-prog="trinta"></span></a></li>
+  </ol>
+
+  <h2>Como estudar por aqui</h2>
+  <ol class="steps">
+    <li>Leia a unidade com calma. Os trechos com marca-texto são os conceitos que você precisa saber explicar.</li>
+    <li>Em “Conceitos-chave”, tente definir cada termo em voz alta antes de abrir a resposta.</li>
+    <li>Faça os exercícios. Se errar, releia o trecho indicado e tente de novo.</li>
+    <li>Responda à questão escrita com suas palavras e só depois compare com a resposta comentada.</li>
+  </ol>
+  <p class="small">Seu progresso e seus rascunhos ficam salvos apenas neste aparelho. Nada é enviado automaticamente ao professor. As questões deste caderno são de estudo e não repetem as da prova.</p>
+</section>
+
+<section class="view col flow" id="cultura">
+  <p class="eyebrow">Unidade 1 de 5</p>
+  <h1>Retratos da cultura brasileira</h1>
+  <p class="meta">Alfredo Bosi · Olavo Bilac · Carlos Nelson Coutinho</p>
+  <p class="lede">A cultura brasileira não tem uma matriz única: ela é <mark>plural</mark>, resultado de muitas interações, e nem por isso é <mark>caótica</mark>.</p>
+
+  <h2>Plural, mas não caótica</h2>
+  <p>Alfredo Bosi (1936-2021) foi professor emérito da USP e especialista em literatura brasileira. A busca por uma identidade nacional pedia uma “linha mestra” para a cultura, como se ela fosse unitária, coesa e de valor universal. No artigo “Plural, mas não caótico”, Bosi afirma o contrário:</p>
+  <blockquote>“[...] não existe uma cultura brasileira homogênea, matriz dos nossos comportamentos e dos nossos discursos.”<cite>BOSI, Alfredo (Org.). Cultura brasileira: temas e situações. São Paulo: Ática, 2006. p. 7.</cite></blockquote>
+  <p>Admitir esse caráter plural é um passo decisivo para entender a cultura como um <mark>“efeito de sentido”</mark>, resultado de um processo de múltiplas interações e oposições no tempo e no espaço.</p>
+
+  <h2>De onde vem a pluralidade</h2>
+  <ul class="plain">
+    <li><b>Cultura popular e erudita, de massa e “de raiz”:</b> como em qualquer país, há uma mistura intrínseca entre elas.</li>
+    <li><b>Dimensão continental:</b> o tamanho do território cria os <mark>regionalismos</mark>.</li>
+    <li><b>Miscigenação e imigrações:</b> a chegada de imigrantes em momentos distintos fez da cultura brasileira um mosaico de tradições, hábitos, crenças e valores.</li>
+  </ul>
+  <p>Bosi descreve as camadas dessa formação: velhas culturas <mark>ibéricas, indígenas e africanas</mark>, todas já “polimorfas”, isto é, com muita fusão antes mesmo do contato. Depois vêm outros “casamentos”, mais recentes, de culturas migrantes <em>externas</em> (italiana, alemã, síria, judaica, japonesa) e <em>internas</em> (nordestina, paulista, gaúcha). E há a presença norte-americana que, desde a Segunda Guerra Mundial, é fonte privilegiada no mercado de bens simbólicos.</p>
+
+  <h2>As “três raças tristes”</h2>
+  <p>Em <em>Tarde</em> (1919), livro póstumo de Olavo Bilac, o soneto “Música brasileira” coloca lado a lado a poracé (dança religiosa dos tupis), o banzo (a tristeza dos africanos trazidos à força) e a trova portuguesa. Indígenas, africanos e portugueses são chamados de “selvagens, cativos e marujos”, e o poema termina com o verso “Flor amorosa de três raças tristes”.</p>
+  <p class="note"><b>Atenção ao que a visão omite:</b> o soneto trata a relação entre os três povos como equilibrada e “simétrica”. Ele deixa de lado as <mark>contradições, violências e imposições culturais</mark> do processo. Essa crença contribuiu para o mito da “democracia racial brasileira”, que será retomado no pensamento sociológico.</p>
+
+  <h2>Pluralidade não é desordem</h2>
+  <p>Para Bosi, a pluralidade se liga à diversidade, e não ao caos. A impressão de “caos e nonsense” fica por conta do estilo de show alucinante montado por essa gigantesca fábrica de sombras e revérberos chamada <mark>civilização de massa</mark>. Nos séculos XX e XXI, os meios de comunicação de massa e as tecnologias digitais tendem a diluir fronteiras, padronizar comportamentos e criar necessidades “urgentes”.</p>
+
+  <h2>A cultura e a ordem econômica</h2>
+  <p>A influência do capital sobre a cultura brasileira é mais antiga do que parece, pois a chegada dos portugueses ocorreu em plena expansão mercantil. Carlos Nelson Coutinho defende que o Brasil emerge “na época do predomínio do capital mercantil, na época de criação de um mercado mundial”. Nossa “pré-história como nação” não está na vida das tribos que aqui viviam antes de Cabral, e sim no processo de acumulação primitiva do capital, cujo centro dinâmico estava na Europa ocidental. Por isso, analisar a cultura brasileira exige olhar para sua diversidade, seus aspectos multicêntricos e sua relação com a <mark>ordem econômica</mark>.</p>
+
+  <h2>Conceitos-chave</h2>
+  <div>
+    <details class="term"><summary>Cultura plural</summary><p>Cultura sem matriz única, formada por múltiplas interações e oposições no tempo e no espaço. Para Bosi, plural não significa caótica.</p></details>
+    <details class="term"><summary>Regionalismos</summary><p>Diferenças culturais entre as regiões, criadas em boa parte pela dimensão continental do território.</p></details>
+    <details class="term"><summary>Matrizes ibérica, indígena e africana</summary><p>As três grandes “velhas culturas” que se fundiram na formação brasileira, somadas depois às culturas migrantes externas e internas.</p></details>
+    <details class="term"><summary>“Três raças tristes”</summary><p>Imagem do soneto de Bilac. Apresenta a formação do povo como encontro equilibrado e omite violências e imposições culturais.</p></details>
+    <details class="term"><summary>Civilização de massa</summary><p>Expressão de Bosi para o conjunto dos meios de massa, que cria a impressão de caos e tende a padronizar comportamentos.</p></details>
+    <details class="term"><summary>Capital mercantil</summary><p>Fase do capitalismo em que o Brasil emerge como formação social, na criação de um mercado mundial (Coutinho).</p></details>
+  </div>
+
+  <h2>Exercícios</h2>
+  <div class="flow" data-quiz="cultura"></div>
+  <div class="flow" data-open="cultura"></div>
+  <p class="next"><a href="#inicio">← Início</a><a href="#massa">Próxima: Indústria cultural →</a></p>
+</section>
+
+<section class="view col flow" id="massa">
+  <p class="eyebrow">Unidade 2 de 5</p>
+  <h1>Indústria cultural no Brasil e enraizamento</h1>
+  <p class="meta">IBGE (PNAD 2019) · Teixeira Coelho · Retratos da leitura · Simone Weil e Ecléa Bosi</p>
+  <p class="lede">O Brasil ocupa a periferia do capitalismo, mas convive plenamente com a <mark>cultura de massas</mark>. O <mark>enraizamento</mark> é uma forma de resistência a ela.</p>
+
+  <h2>Um capitalismo tardio com cultura de massas</h2>
+  <p>O capitalismo brasileiro é tardio em relação ao das nações mais ricas: a industrialização é recente e incompleta, ainda importamos manufaturados e não somos polo mundial de inovação tecnológica. Isso poderia fazer crer que a indústria cultural não ganharia força aqui, mas ocorreu o contrário. Por movimentos internos e externos, o Brasil convive plenamente com a cultura de massas.</p>
+  <p>Na sociedade midiática, a transmissão de informações, as trocas culturais e os debates ocorrem sobretudo pelos veículos de comunicação, incluindo redes sociais e aplicativos de mensagens. Segundo a PNAD/IBGE de 2019, <mark>82,7%</mark> dos domicílios tinham acesso à internet e <mark>96,3%</mark> tinham televisão. A TV é o terceiro meio mais usado para se conectar à internet, atrás dos microcomputadores e, principalmente, dos celulares.</p>
+
+  <h2>Da TV aberta ao streaming</h2>
+  <p>Dados da Kantar Ibope Media mostram que o número de telespectadores dos canais abertos caiu pela metade nos primeiros 20 anos do século XXI, enquanto os serviços de streaming cresceram de forma exponencial. Grandes empresas de comunicação criaram suas próprias plataformas: o Grupo Globo, dono do canal aberto mais visto, lançou o Globoplay, que em 2020 tinha três milhões de usuários a mais do que a Netflix.</p>
+
+  <h2>Quem paga a conta: a publicidade</h2>
+  <p>Embora alguns serviços de streaming vivam de assinaturas, a maioria dos meios de massa, incluindo portais e redes sociais, depende da <mark>publicidade</mark>. Teixeira Coelho observa:</p>
+  <blockquote>“[...] os jornais brasileiros têm na publicidade mais de 80% do seu faturamento, enquanto TVs e rádios dela dependem em 100%.”<cite>COELHO, Teixeira. O que é indústria cultural. São Paulo: Brasiliense, 1993. p. 36.</cite></blockquote>
+  <p>Boa parte dessa verba, especialmente nos jornais, vem de órgãos dos governos municipal, estadual e federal. Isso revela a dependência dos veículos em relação a seus anunciantes “comerciais” ou “ideológicos”.</p>
+
+  <h2>Dependência tecnológica e informativa</h2>
+  <p>Muitos equipamentos usados pelos meios de comunicação são importados, principalmente dos Estados Unidos. Perfis com pouca audiência, emissoras regionais e portais de cidades pequenas costumam reproduzir notícias das fontes oficiais ou dos grandes veículos. No jornalismo profissional, o conteúdo das agências é muitas vezes apenas republicado, e deixa-se de produzir reportagens relevantes para a população local. É uma espécie de <mark>“colonialismo cultural”</mark>.</p>
+
+  <h2>Livros e leitores: uma possibilidade de resistência</h2>
+  <p>Embora existam os best-sellers, movidos pelo ímpeto comercial, bibliotecas e grandes livrarias oferecem conteúdos que não se encontram nas redes, na TV ou nos portais. Mas o brasileiro ainda lê pouco. A pesquisa <em>Retratos da leitura no Brasil</em> (Instituto Pró-Livro/Ibope, 5ª edição, 2019) mostra:</p>
+  <ul class="plain">
+    <li>média de <mark>cinco livros por ano</mark> (metade lidos inteiros, metade em partes), estável desde 2007; cerca de <mark>52%</mark> são leitores (leram ao menos um livro, inteiro ou em partes, nos três meses anteriores);</li>
+    <li>na França, 88% são leitores regulares e leem, em média, 21 livros por ano;</li>
+    <li>31% dos adolescentes de 14 a 17 anos nunca leem literatura, nem por vontade própria nem por indicação da escola; entre pessoas com 70 anos ou mais, são 83%;</li>
+    <li>68% dos brasileiros e 37% dos estudantes não frequentam bibliotecas, mas 96% de quem frequenta dizem ser bem atendidos;</li>
+    <li>73% não compraram nenhum livro nos três meses anteriores; 31% nunca compraram;</li>
+    <li>no tempo livre, 24% gostam de ler, 62% preferem usar o WhatsApp e 67% preferem assistir à televisão;</li>
+    <li>35% leem a Bíblia e 22% leem outros livros religiosos;</li>
+    <li>entre os leitores, 82% gostariam de ter lido mais, e quem mais influencia o gosto pela leitura são os professores.</li>
+  </ul>
+
+  <h2>O enraizamento</h2>
+  <p>Em um mundo de fácil acesso às grandes mídias e pouca leitura, há poucos produtores culturais e muitos receptores. A informação em larga escala estimula a padronização e “desmantela” a diversidade. Algumas comunidades lutam para manter seus costumes, tradições e valores: é o <mark>enraizamento</mark>, definido por Simone Weil como a necessidade mais importante e mais desconhecida da alma humana.</p>
+  <blockquote>“O ser humano tem uma raiz por sua participação real, ativa e natural na existência de uma coletividade que conserva vivos certos tesouros do passado e certos pressentimentos do futuro.”<cite>WEIL, Simone apud BOSI, Ecléa. In: BOSI, Alfredo (Org.). Cultura brasileira: temas e situações. São Paulo: Ática, 2006. p. 16.</cite></blockquote>
+  <p>Ecléa Bosi ressalta que enraizar-se <b>não é</b> ser xenófobo, avesso à diferença ou negar a alteridade. Também não se trata de isolar o meio social das influências externas, o que é impossível. É proteger a cultura para que ela não seja dominada e destruída, como ocorreu com diversas etnias indígenas na colonização. Weil chama de <mark>desenraizamento</mark> o efeito da conquista colonial, da conquista militar e também da dominação econômica de uma região sobre outra dentro de um país: ela destrói raízes e torna os nativos “estrangeiros em sua própria terra”.</p>
+  <p class="note"><b>Há saída:</b> organizações governamentais e não governamentais se esforçam para garantir a preservação da diversidade cultural. A padronização não é um destino inevitável.</p>
+
+  <h2>Conceitos-chave</h2>
+  <div>
+    <details class="term"><summary>Cultura de massas</summary><p>Cultura produzida e difundida em larga escala pelos meios de comunicação (TV, rádio, internet, redes), para muitos receptores e poucos produtores.</p></details>
+    <details class="term"><summary>Dependência da publicidade</summary><p>Os veículos vivem de anunciantes, “comerciais” ou “ideológicos” (inclusive governos), o que influencia o conteúdo que chega ao público.</p></details>
+    <details class="term"><summary>Dependência tecnológica e informativa</summary><p>Equipamentos importados e conteúdo republicado de agências e grandes veículos. Os autores falam em “colonialismo cultural”.</p></details>
+    <details class="term"><summary>Enraizamento</summary><p>Participação real, ativa e natural em uma coletividade que conserva viva sua tradição. Resiste à padronização sem isolamento nem xenofobia.</p></details>
+    <details class="term"><summary>Desenraizamento</summary><p>Perda das raízes causada pela conquista colonial ou militar e pela dominação econômica de uma região sobre outra (Weil).</p></details>
+  </div>
+
+  <h2>Exercícios</h2>
+  <div class="flow" data-quiz="massa"></div>
+  <div class="flow" data-open="massa"></div>
+  <p class="next"><a href="#cultura">← Cultura brasileira</a><a href="#religiao">Próxima: Cultura e religião →</a></p>
+</section>
+
+<section class="view col flow" id="religiao">
+  <p class="eyebrow">Unidade 3 de 5</p>
+  <h1>Cultura e religião</h1>
+  <p class="meta">IBGE (Censo 2010) · Datafolha · Zuckerman · Oliveira e Costa · Ferreira</p>
+  <p class="lede">A religiosidade é parte essencial da diversidade cultural do país. Ela muda, se mistura e dialoga com a <mark>indústria cultural</mark>.</p>
+
+  <h2>Religião, cinema e cultura</h2>
+  <p>Entre os dez filmes mais vistos da história do cinema brasileiro estão <em>Minha mãe é uma peça 3</em> e <em>Tropa de elite 2</em>, e também dois de conteúdo religioso: <em>Nada a perder</em> (2018), biografia de Edir Macedo, e <em>Os dez mandamentos: o filme</em> (2016), adaptação de uma novela da TV Record. Juntos, venderam mais de 23 milhões de ingressos, mas não se sabe quantos espectadores foram de fato ao cinema, pois muitos ingressos foram comprados pelas igrejas. Em todo caso, a religiosidade não pode ser desconsiderada para entender a cultura brasileira.</p>
+
+  <h2>Um país cristão que mudou de cara</h2>
+  <p>Historicamente, o Brasil foi predominantemente cristão e, por muito tempo, católico. O IBGE explica: até a década de 1970, o perfil religioso manteve como aspecto principal a <mark>hegemonia da religião católica</mark>, herdada da colonização e do atributo de religião oficial do Estado até a Constituição de 1891. A partir dos anos 1980, ocorreram mudanças significativas.</p>
+  <ul class="plain">
+    <li><b>Censo 2010:</b> o número de cristãos se manteve, mas com menos católicos (<mark>64,6%</mark>) e mais evangélicos (<mark>22,2%</mark>). Em 2000, eram 73,6% e 15,4%.</li>
+    <li><b>Regiões:</b> mais católicos no Nordeste (72,2%) e no Sul (70,1%); mais evangélicos no Norte (28,8%) e no Centro-Oeste (26,8%).</li>
+    <li><b>Religiosidade:</b> 91,9% declararam ter religião; cerca de 8% se disseram “sem religião”.</li>
+    <li><b>Datafolha 2019:</b> 50% de católicos e 31% de evangélicos; ateus e “sem religião” somavam 11% (o material cita ainda a comparação com 2020).</li>
+  </ul>
+  <p class="note"><b>Cuidado ao comparar:</b> IBGE e Datafolha são pesquisas diferentes (censo e amostra, em anos distintos). Os números mostram uma <em>tendência</em> de queda do catolicismo, não uma diferença exata.</p>
+
+  <h2>Crer sem seguir uma religião</h2>
+  <p>Em 2007, o Datafolha apontou que 97% dos brasileiros acreditavam totalmente em Deus, apenas 1% declarou não crer e 2% tinham dúvidas. Entre os “sem religião”, <mark>81%</mark> acreditavam em Deus. E 75% diziam acreditar totalmente na existência do Diabo. “Sem religião” não é, portanto, o mesmo que ateu.</p>
+  <p>Para comparação, o sociólogo estadunidense Phil Zuckerman lista nove países em que mais da metade da população não crê em Deus ou não se preocupa com isso: Suécia (85%), Vietnã (81%), Dinamarca (80%), Noruega (72%), Japão (65%), República Tcheca (61%), Finlândia (60%), França (54%) e Coreia do Sul (52%). A margem de erro é alta, mas o Brasil está entre as nações com menos ateus e pessoas sem religião.</p>
+
+  <h2>Pluralidade e sincretismo</h2>
+  <p>Mesmo com a maioria católica, convivem espiritismo, umbanda, candomblé, protestantismo (com todas as suas ramificações), judaísmo e islamismo. É comum que quem segue uma religião incorpore valores de outras: um católico pode frequentar um centro espírita, ou alguém sem relação estreita com a cultura africana veste branco e faz oferenda a Iemanjá na virada do ano. Essa associação é o <mark>sincretismo religioso</mark>:</p>
+  <blockquote>“[...] o resultado do contato cultural entre povos e grupos, uma espécie de contaminação. É a existência comum de traços culturais e religiosos, considerados incompatíveis ou diversificados. É a união de elementos religiosos e culturas diferentes, e até antagônicos, em um só elemento.”<cite>OLIVEIRA, Luiz Fernandes; COSTA, Ricardo Cesar Rocha da. Sociologia para jovens do século XXI. Rio de Janeiro: Imperial Novo Milênio, 2007. p. 206-207.</cite></blockquote>
+
+  <h2>A disputa pela fé e o negócio da fé</h2>
+  <p>As religiões, porém, não costumam ver o sincretismo com bons olhos: elas geralmente buscam novos fiéis, entrando em uma “disputa pela fé”. Na sociedade midiática, isso significa acionar jornais, revistas, internet, rádio e televisão.</p>
+  <blockquote>“De um lado, os meios de comunicação de massa faturam vultosas somas com o movimento voltado para o consumo do negócio da fé. De outro, essas religiões buscam conquistar e garantir fatias maiores de seu público-alvo, os fiéis consumidores.”<cite>FERREIRA, Delson. Manual de sociologia. São Paulo: Atlas, 2007. p. 205.</cite></blockquote>
+  <p>Nada escapa às garras da indústria cultural: a comunicação de massa usa as grandes religiões institucionalizadas e é amplamente usada por elas.</p>
+
+  <h2>Conceitos-chave</h2>
+  <div>
+    <details class="term"><summary>Hegemonia católica</summary><p>Predomínio do catolicismo, herdado da colonização e da condição de religião oficial até a Constituição de 1891. Perdeu força a partir dos anos 1980.</p></details>
+    <details class="term"><summary>Sem religião</summary><p>Quem não tem filiação religiosa. Não equivale a ateu: a maioria dos “sem religião” declara acreditar em Deus.</p></details>
+    <details class="term"><summary>Sincretismo religioso</summary><p>União de elementos de religiões e culturas diferentes, até antagônicas, em uma só prática ou elemento.</p></details>
+    <details class="term"><summary>Disputa pela fé</summary><p>Busca das religiões institucionalizadas por novos fiéis, inclusive pelos meios de comunicação de massa.</p></details>
+    <details class="term"><summary>Negócio da fé</summary><p>Lucro dos meios de comunicação e das religiões com o consumo de produtos e conteúdos religiosos pelos “fiéis consumidores”.</p></details>
+  </div>
+
+  <h2>Exercícios</h2>
+  <div class="flow" data-quiz="religiao"></div>
+  <div class="flow" data-open="religiao"></div>
+  <p class="next"><a href="#massa">← Indústria cultural</a><a href="#colonia">Próxima: Até 1930 →</a></p>
+</section>
+
+<section class="view col flow" id="colonia">
+  <p class="eyebrow">Unidade 4 de 5</p>
+  <h1>O pensamento sociológico no Brasil até 1930</h1>
+  <p class="meta">Séculos XVI a XX · Caio Prado Júnior · Café com Leite · Semana de 22</p>
+  <p class="lede">Antes de a Sociologia existir como ciência no país, o Brasil foi <mark>interpretado</mark> por colonizadores, missionários, intelectuais e escritores.</p>
+
+  <h2>História e consciência da História</h2>
+  <p>A Sociologia surgiu no contexto da Revolução Industrial e se constituiu como ciência da sociedade durante o desenvolvimento do capitalismo. No Brasil não foi muito diferente: o país foi interpretado primeiro pelo olhar dos colonizadores e, depois, com o desenvolvimento capitalista, surgiu a necessidade de uma reflexão sociológica mais sistemática.</p>
+
+  <h2>O período colonial</h2>
+  <p>Entre os séculos XVI e XIX, as narrativas descreviam, de forma superficial, um Brasil movido pelo trabalho forçado de africanos e descendentes escravizados, dirigido por classes aristocráticas e marcado pela violência, pela discriminação e pela aculturação dos povos indígenas, também vítimas de extermínio e de escravização.</p>
+  <p>Os missionários <mark>jesuítas</mark> foram importantes na preservação dessa memória. A Companhia de Jesus registrou línguas, costumes e práticas indígenas, mas a catequese desmantelou essas culturas. Pelo monopólio da educação na colônia, os jesuítas também conservaram a visão de mundo dominante, baseada em um profundo distanciamento entre as camadas sociais.</p>
+
+  <h2>Século XVIII: ouro, cidades e conjurações</h2>
+  <p>O ouro descoberto pelos bandeirantes reacendeu o interesse europeu e mudou a estrutura da sociedade. Surgiu um novo polo econômico nas regiões mineradoras, com relações comerciais inter-regionais e uma vida social essencialmente <mark>urbana</mark> (Vila Rica, Sabará, São João d’El Rei, Mariana, Paraty e a nova capital, o Rio de Janeiro). A camada média, antes dispersa, ganhou densidade: padres, burocratas, comerciantes, militares, pequenos mineradores e artesãos.</p>
+  <p>As ideias vinham do Iluminismo europeu, trazidas pelos filhos das elites que estudavam na Europa. O esgotamento das jazidas abalou o domínio lusitano. O lema <em>Igualdade, Liberdade, Fraternidade</em> era traduzido aqui como desejo de <mark>independência</mark>, e as conjurações de <mark>1789</mark> (Minas Gerais), <mark>1798</mark> (Bahia) e <mark>1817</mark> (Pernambuco) anunciavam a ruptura com Portugal.</p>
+
+  <h2>Século XIX: Corte, café e modernização conservadora</h2>
+  <p>A transferência da Corte para o Rio de Janeiro, em <mark>1808</mark>, foi crucial na formação do Estado nacional. Até 1821 foram instituídos ministérios, a imprensa, a biblioteca real, escolas superiores e de formação militar. Intelectuais e artistas encontraram espaço para uma cultura elitizada e europeizada, em que o <mark>diploma</mark> dava prestígio e era alternativa à posse da terra.</p>
+  <p>Para o historiador Caio Prado Júnior, foi na segunda metade do século XIX que a sociedade viveu as maiores transformações: com o café, a escravidão deu lugar ao trabalho assalariado; a urbanização acelerou, surgiram as metrópoles, a classe média cresceu e se fortaleceram os ideais abolicionistas e republicanos. Essa <mark>modernização conservadora</mark> também precisava de pensadores, e Nabuco, Rui Barbosa, Machado de Assis, Castro Alves, Lima Barreto e Euclides da Cunha cumpriram esse papel com sua produção literária e de análise social.</p>
+
+  <h2>A República Velha, a indústria e os anos 1920</h2>
+  <p>A República, instaurada por golpe militar em 1889, não trouxe mudanças profundas de início. Manteve a desigualdade do regime oligárquico da <mark>Política dos Governadores</mark>, que sustentava a hegemonia paulista e mineira do “Café com Leite” e se baseava no <mark>voto de cabresto</mark> dos grandes fazendeiros. Nesse Brasil rural e conservador, a burguesia nacional deu seus primeiros passos, com as tentativas industriais do Visconde de Mauá.</p>
+  <p>Na Primeira Guerra (1914-1918), a necessidade de <mark>substituir importações</mark> impulsionou a industrialização. A classe operária cresceu, influenciada pelo anarquismo trazido por imigrantes europeus. As elites burguesas urbanas adotaram uma visão nacionalista, em contraponto à postura europeizada das elites agrárias, o que fortaleceu o modernismo e a <mark>Semana de Arte Moderna de 1922</mark>.</p>
+  <p>Em 1922 também foram fundados o Partido Comunista do Brasil (PCB) e ocorreu o movimento militar do <mark>tenentismo</mark>. A crise das oligarquias exigia análise científica, e é nesse cenário que os anos 1930 abrem uma produção sociológica sistemática.</p>
+
+  <h2>Conceitos-chave</h2>
+  <div>
+    <details class="term"><summary>Jesuítas e catequese</summary><p>Missionários que registraram línguas e costumes indígenas, mas desmantelaram essas culturas pela catequese e controlaram a educação na colônia.</p></details>
+    <details class="term"><summary>Conjurações (1789, 1798, 1817)</summary><p>Movimentos em Minas Gerais, Bahia e Pernambuco que expressavam o desejo de ruptura com Portugal, sob influência iluminista.</p></details>
+    <details class="term"><summary>Modernização conservadora</summary><p>Mudanças econômicas e urbanas do século XIX (café, trabalho assalariado) que não romperam com a desigualdade e a estrutura oligárquica.</p></details>
+    <details class="term"><summary>Política dos Governadores e voto de cabresto</summary><p>Regime oligárquico da República Velha que sustentava o “Café com Leite” e controlava os votos pelos grandes fazendeiros.</p></details>
+    <details class="term"><summary>Substituição de importações</summary><p>Produzir no país o que antes se importava. Foi impulsionada pela Primeira Guerra Mundial e favoreceu a indústria e o crescimento operário.</p></details>
+  </div>
+
+  <h2>Exercícios</h2>
+  <div class="flow" data-quiz="colonia"></div>
+  <div class="flow" data-open="colonia"></div>
+  <p class="next"><a href="#religiao">← Cultura e religião</a><a href="#trinta">Próxima: Geração de Trinta →</a></p>
+</section>
+
+<section class="view col flow" id="trinta">
+  <p class="eyebrow">Unidade 5 de 5</p>
+  <h1>A Geração de Trinta e a maioridade da Sociologia</h1>
+  <p class="meta">Anos 1930 em diante · Casa-Grande & Senzala · Raízes do Brasil · Formação do Brasil Contemporâneo</p>
+  <p class="lede">Nos anos 1930 a Sociologia se institucionaliza e o Brasil vira <mark>objeto de estudo científico</mark>. A Geração de 1930 oferece três grandes leituras do país.</p>
+
+  <h2>O contexto: Vargas e a institucionalização</h2>
+  <p>Em 1930, um movimento civil-militar derrubou o regime dos coronéis e levou Getulio Vargas ao poder. O novo regime, autoritário e nacionalista, estimulou o cientificismo e uma intelectualidade voltada ao estudo do <mark>Brasil concreto</mark>, em oposição à visão eurocêntrica e elitizada de nação. Em <mark>1931</mark> a Sociologia entrou no currículo escolar; em <mark>1933</mark> foi fundada a Escola Livre de Sociologia e Política; em <mark>1934</mark>, a USP.</p>
+  <p>Em 1932 nasceu a Ação Integralista Brasileira, de extrema direita, liderada por Plínio Salgado. O leque ideológico da Era Vargas era amplo, do autoritarismo conservador à social-democracia que inspirou o trabalhismo e ao marxismo revolucionário. É o contexto da chamada <mark>Geração de 1930</mark>: Gilberto Freyre, Sérgio Buarque de Holanda, Fernando de Azevedo, Caio Prado Júnior e outros.</p>
+
+  <h2>Gilberto Freyre: o Brasil da mestiçagem</h2>
+  <p>Em <em>Casa-Grande &amp; Senzala</em> (1933), Freyre parte de análises regionalistas e pensa o Brasil fundado na <mark>mestiçagem</mark> e na síntese de culturas regionais desde a colônia. Foi o primeiro a destacar o papel do negro na formação do povo. Defende que o colonizador português, de origens também mestiças (visigodos, latinos, árabes, judeus), se preocupava menos com pureza racial e divergências religiosas. Para ele, o clima dos trópicos e as dificuldades de sobrevivência levaram a uma sociedade com características inéditas: a casa-grande não seria uma transposição dos solares portugueses.</p>
+  <blockquote>“A casa-grande é brasileirinha da silva.”<cite>FREYRE, Gilberto. Casa-Grande &amp; Senzala, 1933 (frase citada no material do módulo).</cite></blockquote>
+  <p>Fernando de Azevedo, em <em>A cultura brasileira</em> (1943), seguiu na mesma direção, reforçando a unidade nacional formada a partir das diferenças étnicas, regionais e culturais. Com Anísio Teixeira, defendeu o ensino laico e a escola pública. A tese de Freyre ficou associada ao <mark>mito da democracia racial</mark>.</p>
+
+  <h2>Sérgio Buarque de Holanda: o homem cordial</h2>
+  <p>Em <em>Raízes do Brasil</em> (1936), Buarque de Holanda quer compreender o Brasil “visto por dentro” e o “ser brasileiro”. Critica o elitismo e o autoritarismo das oligarquias e usa o <mark>tipo ideal</mark> de Max Weber para identificar o modo de ser e as possibilidades de modernização. Chega ao <mark>homem cordial</mark>: o indivíduo dominado pelos impulsos do coração e das paixões, que predominam sobre a ação racional.</p>
+  <p class="note"><b>Cordial não é “gentil”:</b> a cordialidade vem de <em>cor</em>, coração. Implica a <mark>confusão entre os espaços público e privado</mark>, de origem na família patriarcal. Ela aparece quando alguém coloca os interesses do círculo familiar e de amizades à frente do interesse público. Para Buarque, esse entrelaçamento contaminou as elites e resistiu à industrialização e à urbanização.</p>
+  <blockquote>“A democracia no Brasil sempre foi um lamentável mal-entendido.”<cite>HOLANDA, Sérgio Buarque de. Raízes do Brasil, 1936 (frase citada no material do módulo).</cite></blockquote>
+
+  <h2>Caio Prado Júnior: capitalismo e classes</h2>
+  <p>Já em <em>Formação do Brasil Contemporâneo</em> (1942), o historiador de formação jurídica e influência marxista interpreta a evolução da sociedade desde a colonização a partir das <mark>relações capitalistas</mark> nos planos internacional e nacional, com ênfase nas <mark>contradições de classe</mark>. Escreveu também <em>Evolução política do Brasil</em> (1933) e <em>História econômica do Brasil</em> (1945) e fundou a Revista Brasiliense.</p>
+
+  <h2>Anos 1940 e 1950: a maioridade</h2>
+  <p>As pesquisas se multiplicaram nos anos 1940. Para formar cientistas sociais, vieram professores do exterior, como a <mark>Missão Francesa</mark> contratada pela USP, com Claude Lévi-Strauss, Roger Bastide e Fernand Braudel. A linha estruturalista de Lévi-Strauss combateu a ideia de culturas superiores e inferiores e defendeu a <mark>diversidade cultural</mark>. Esses mestres formaram Florestan Fernandes, Antonio Candido, Maria Isaura Pereira de Queiroz e outros.</p>
+  <p>Na década de 1950, a Sociologia brasileira passou a se concentrar mais na própria realidade do que nos problemas do mundo desenvolvido. Destacaram-se:</p>
+  <ul class="plain">
+    <li><b>Celso Furtado</b> (<em>Formação econômica do Brasil</em>, 1959): o <mark>subdesenvolvimento</mark> é produto das relações internacionais, e não uma etapa obrigatória para as nações latino-americanas. Atuou na Cepal e nos governos JK e Jango.</li>
+    <li><b>Florestan Fernandes</b> (<em>A Revolução Burguesa no Brasil</em>, 1975): estudou as classes sociais e o Brasil no <mark>capitalismo dependente</mark> e se preocupou com o papel do intelectual na formação social.</li>
+    <li><b>Darcy Ribeiro</b> (<em>O povo brasileiro</em>, 1995): etnólogo de populações indígenas, fundador da UnB e idealizador dos CIEPs.</li>
+  </ul>
+
+  <h2>Ruptura e século XXI</h2>
+  <p>A ditadura civil-militar (1964-1985) foi um duro golpe nas Ciências Sociais, vistas como ligadas à esquerda: cursos foram desarticulados, profissionais perseguidos e a divulgação desvalorizada. Depois, a queda da União Soviética abriu novos mercados ao capitalismo globalizado, sob a hegemonia do pensamento neoliberal. A pretensão de um <mark>“pensamento único”</mark>, base de uma cultura multinacional, esbarrou na reafirmação identitária de povos arredios a novas formas de dominação.</p>
+  <p>Desde então, discute-se a utilidade da Sociologia, como se existissem <mark>duas sociologias</mark>: uma como ciência do sistema social, que, como ciência administrativa ou “adestramento” dos cidadãos, conformaria as pessoas aos interesses dominantes; e outra como <mark>ação social</mark>, voltada à formação de consciência crítica e à transformação da realidade.</p>
+
+  <h2>Conceitos-chave</h2>
+  <div>
+    <details class="term"><summary>Brasil concreto</summary><p>Orientação dos anos 1930 para estudar a realidade nacional, em oposição à visão eurocêntrica e elitizada de nação.</p></details>
+    <details class="term"><summary>Mestiçagem e síntese de culturas</summary><p>Ideia central de Freyre. A tese ficou associada ao mito da democracia racial.</p></details>
+    <details class="term"><summary>Homem cordial</summary><p>Conceito de Buarque de Holanda: predomínio do coração e das paixões sobre a razão, com confusão entre público e privado.</p></details>
+    <details class="term"><summary>Relações capitalistas e contradições de classe</summary><p>Eixo da leitura marxista de Caio Prado Júnior sobre a formação do Brasil.</p></details>
+    <details class="term"><summary>Subdesenvolvimento (Furtado)</summary><p>Resultado das relações internacionais, e não etapa obrigatória rumo ao desenvolvimento.</p></details>
+    <details class="term"><summary>Capitalismo dependente (Florestan)</summary><p>Desenvolvimento capitalista brasileiro desigual e subordinado, com contradições de classe internas.</p></details>
+    <details class="term"><summary>Duas sociologias</summary><p>Sociologia do sistema social (conforma) e sociologia da ação social (forma consciência crítica e busca transformar).</p></details>
+  </div>
+
+  <h2>Exercícios</h2>
+  <div class="flow" data-quiz="trinta"></div>
+  <div class="flow" data-open="trinta"></div>
+  <p class="next"><a href="#colonia">← Até 1930</a><a href="#inicio">Voltar ao início →</a></p>
+</section>
+
+</main>
+
+<script>
+const QUIZ = {
+ "cultura": [
+  {
+   "ctx": "Um estudante gaúcho e uma estudante paraense conversam em um intercâmbio. Gírias, comidas, festas e sotaques são muito diferentes, mas os dois se reconhecem como brasileiros e entendem a música, os programas de TV e as piadas um do outro.",
+   "q": "Segundo Bosi, o que o encontro dos dois mostra sobre a cultura brasileira?",
+   "o": [
+    "A dimensão do território cria regionalismos, mas a cultura é plural e não caótica.",
+    "As diferenças regionais provam que o Brasil não tem nenhum traço cultural comum.",
+    "A cultura do Sul representa o modelo nacional, e as demais regiões apenas a imitam.",
+    "Só a miscigenação explica a pluralidade, e o tamanho do território não tem relevância.",
+    "A semelhança entre os dois decorre de uma matriz única, comum a todo o território."
+   ],
+   "a": 0,
+   "hint": "Releia “De onde vem a pluralidade” e “Pluralidade não é desordem”.",
+   "why": "Para Bosi, a dimensão continental cria os regionalismos, e a miscigenação e as imigrações fazem da cultura um mosaico. Mesmo assim, a pluralidade se liga à diversidade, e não ao caos: não há matriz única, mas há sentido."
+  },
+  {
+   "ctx": "Um documentário apresenta a formação do Brasil como um encontro amoroso e equilibrado entre indígenas, africanos e portugueses, e não cita a escravização nem o extermínio de povos.",
+   "q": "A visão do documentário se parece com a do soneto de Bilac e é criticada porque",
+   "o": [
+    "valoriza demais a contribuição dos povos indígenas e africanos para a cultura nacional brasileira.",
+    "omite as violências e imposições culturais, como se a relação fosse simétrica.",
+    "nega a existência de qualquer mistura entre os povos que formaram a sociedade brasileira.",
+    "atribui a formação do povo apenas aos imigrantes que chegaram no século XIX ao país.",
+    "trata como alegre o que o poeta descreveu apenas como festa, sem nenhuma tristeza."
+   ],
+   "a": 1,
+   "hint": "Releia “As ‘três raças tristes’”.",
+   "why": "O soneto de Bilac e a visão do documentário tratam as relações entre os povos como equilibradas. Isso apaga violências e imposições e contribuiu para o mito da “democracia racial brasileira”."
+  },
+  {
+   "ctx": "Em um shopping, as vitrines misturam camisetas de bandas norte-americanas, produtos artesanais do Nordeste, pratos orientais e cafés de origem italiana. Um jovem comenta: “Aqui dentro cabe o mundo inteiro”.",
+   "q": "De acordo com o texto de Bosi, a presença norte-americana nessa mistura",
+   "o": [
+    "é recente e surgiu com a internet, sem relação com acontecimentos do século XX.",
+    "substituiu as demais culturas, que desapareceram do cotidiano material e moral.",
+    "vem, desde a Segunda Guerra, como fonte privilegiada no mercado de bens simbólicos.",
+    "é igual à das culturas migrantes, pois chegou ao país da mesma forma e na mesma época.",
+    "representa a cultura erudita, enquanto as outras representam apenas a cultura popular."
+   ],
+   "a": 2,
+   "hint": "Releia “De onde vem a pluralidade”.",
+   "why": "Bosi cita a presença norte-americana desde a Segunda Guerra Mundial como fonte privilegiada no mercado de bens simbólicos, ao lado das matrizes ibérica, indígena e africana e das culturas migrantes."
+  }
+ ],
+ "massa": [
+  {
+   "ctx": "Em 2019, 82,7% dos domicílios brasileiros tinham internet e 96,3% tinham televisão. A TV é o terceiro meio mais usado para acessar a rede, atrás dos computadores e, principalmente, dos celulares.",
+   "q": "Esses dados indicam que, no Brasil,",
+   "o": [
+    "a internet eliminou a televisão, que deixou de ser um meio de comunicação relevante.",
+    "a cultura de massas se espalha por várias telas, apesar de o capitalismo ser tardio.",
+    "o país está fora do alcance da indústria cultural por ocupar a periferia do capitalismo.",
+    "a televisão só é usada por quem não tem celular nem computador em casa.",
+    "as redes sociais substituíram os meios tradicionais em todos os lares do país."
+   ],
+   "a": 1,
+   "hint": "Releia “Um capitalismo tardio com cultura de massas”.",
+   "why": "Apesar de o capitalismo brasileiro ser tardio e de o país estar na periferia, o Brasil convive plenamente com a cultura de massas. TV e internet coexistem, e a TV ainda serve de acesso à rede."
+  },
+  {
+   "ctx": "Segundo a pesquisa Retratos da leitura no Brasil, 68% dos brasileiros não frequentam bibliotecas, mas 96% de quem frequenta dizem ser bem atendidos. Entre os leitores, 82% gostariam de ter lido mais.",
+   "q": "A leitura conjunta desses dados sugere que o problema está",
+   "o": [
+    "na má qualidade do atendimento nas bibliotecas, apontada pela maioria dos usuários.",
+    "no desinteresse dos leitores, que preferem ler menos do que leem atualmente.",
+    "na ausência de livros impressos, que deixaram de ser publicados no país há anos.",
+    "no acesso e no hábito de ler, e não na avaliação de quem usa as bibliotecas.",
+    "na concorrência com as livrarias, que atraem os leitores para fora das bibliotecas."
+   ],
+   "a": 3,
+   "hint": "Releia “Livros e leitores: uma possibilidade de resistência”.",
+   "why": "Quem usa as bibliotecas as avalia bem, e muitos leitores querem ler mais. O desafio está em ampliar o acesso e criar o hábito, papel em que os professores têm grande influência, segundo a pesquisa."
+  },
+  {
+   "ctx": "Em uma cidade pequena, grandes redes de lojas chegaram, o comércio local fechou e as festas tradicionais perderam espaço. Muitos moradores dizem sentir-se “de fora” da própria cidade.",
+   "q": "Na perspectiva de Simone Weil, esse processo é um exemplo de",
+   "o": [
+    "enraizamento, pois a cidade passou a participar de uma coletividade maior.",
+    "xenofobia, pois os moradores recusam a chegada de pessoas de outros lugares.",
+    "isolamento, pois a cidade se fechou para as influências externas.",
+    "sincretismo, pois os costumes locais se uniram aos costumes trazidos pelas grandes redes de lojas.",
+    "desenraizamento, pois a dominação econômica destrói as raízes locais."
+   ],
+   "a": 4,
+   "hint": "Releia “O enraizamento”.",
+   "why": "Para Weil, a dominação econômica de uma região sobre outra dentro de um país age como conquista colonial e militar: destrói raízes e torna os nativos “estrangeiros em sua própria terra”. É o desenraizamento."
+  }
+ ],
+ "religiao": [
+  {
+   "ctx": "Um estudante pergunta por que o Brasil, historicamente, é um país de maioria católica, e por que esse predomínio vem diminuindo desde os anos 1980.",
+   "q": "De acordo com o IBGE, a hegemonia católica no país teve origem",
+   "o": [
+    "na herança da colonização e na condição de religião oficial do Estado até 1891.",
+    "em uma lei dos anos 1970 que obrigava os brasileiros a seguirem a religião católica.",
+    "no sincretismo com as religiões de matriz africana, que as tornou desnecessárias.",
+    "na chegada dos imigrantes europeus no século XX, que eram quase todos católicos.",
+    "na expansão das igrejas evangélicas, que adotaram a organização do catolicismo."
+   ],
+   "a": 0,
+   "hint": "Releia “Um país cristão que mudou de cara”.",
+   "why": "O IBGE explica que a hegemonia católica foi herdada do processo histórico de colonização e do atributo de religião oficial do Estado até a Constituição de 1891."
+  },
+  {
+   "ctx": "Em 2010, o Censo do IBGE registrou 64,6% de católicos. Em 2019, uma pesquisa do Datafolha registrou 50%. Um colega conclui: “A queda foi de exatamente 14,6 pontos em nove anos”.",
+   "q": "Por que essa conclusão deve ser feita com cautela?",
+   "o": [
+    "Porque o número de católicos nunca muda ao longo dos anos e as pesquisas sempre erram.",
+    "Porque são pesquisas distintas, e o dado indica uma tendência de queda.",
+    "Porque o Datafolha só entrevistou evangélicos, enquanto o Censo só entrevistou católicos.",
+    "Porque o IBGE deixou de realizar pesquisas religiosas depois de 2010.",
+    "Porque a queda foi maior que a calculada, já que o catolicismo desapareceu do país."
+   ],
+   "a": 1,
+   "hint": "Releia a observação “Cuidado ao comparar”.",
+   "why": "Um é censo e o outro é uma pesquisa por amostra, feitos em anos diferentes, com métodos diferentes. Os números mostram uma tendência (queda do catolicismo), não uma diferença exata."
+  },
+  {
+   "ctx": "Todos os anos, em Salvador, a Lavagem das Escadarias do Senhor do Bonfim reúne devotos católicos e fiéis do candomblé, que associam o Senhor do Bonfim a Oxalá. Todos participam da mesma festa.",
+   "q": "A festa é um exemplo de",
+   "o": [
+    "disputa pela fé, pois cada religião procura conquistar os fiéis da outra.",
+    "negócio da fé, pois a festa serve para vender produtos aos fiéis.",
+    "sincretismo religioso, união de elementos de religiões diferentes.",
+    "hegemonia católica, pois somente a religião católica tem direito à celebração pública.",
+    "ateísmo, pois quem participa não pertence a nenhuma religião organizada ou institucional."
+   ],
+   "a": 2,
+   "hint": "Releia “Pluralidade e sincretismo”.",
+   "why": "Sincretismo é a união de elementos religiosos e culturais diferentes, até antagônicos, em um só elemento ou prática. Na festa, o catolicismo e o candomblé se associam."
+  }
+ ],
+ "colonia": [
+  {
+   "ctx": "Cartas de missionários do século XVI descrevem línguas e costumes indígenas com detalhes, mas também afirmam que é preciso “salvar as almas dos gentios ímpios e selvagens”.",
+   "q": "O papel dos jesuítas no período colonial foi duplo, pois eles",
+   "o": [
+    "defenderam a independência do Brasil e, ao mesmo tempo, apoiaram a Coroa portuguesa.",
+    "registraram culturas indígenas e, pela catequese, contribuíram para desmantelá-las.",
+    "criaram escolas públicas e gratuitas e, ao mesmo tempo, impediram o ensino religioso.",
+    "estudaram a sociedade com métodos científicos, mas jamais publicaram suas observações.",
+    "exploraram o ouro das minas e, ao mesmo tempo, defenderam a Reforma Protestante."
+   ],
+   "a": 1,
+   "hint": "Releia “O período colonial”.",
+   "why": "A Companhia de Jesus preservou a memória de línguas, costumes e práticas dos povos nativos, mas a catequese desmantelou essas culturas. Os jesuítas ainda controlaram a educação e conservaram a visão de mundo dominante."
+  },
+  {
+   "ctx": "No século XVIII, jovens das elites estudavam na Europa e voltavam ao Brasil com ideias iluministas. Ao mesmo tempo, as jazidas de ouro se esgotavam e a camada média urbana crescia.",
+   "q": "Essa combinação ajuda a explicar as conjurações de 1789, 1798 e 1817, porque",
+   "o": [
+    "a Coroa portuguesa havia permitido a formação de um exército brasileiro permanente e autônomo.",
+    "os escravizados já haviam assumido o governo das principais cidades mineradoras da colônia.",
+    "o lema iluminista de igualdade e liberdade era lido aqui como desejo de independência.",
+    "o café já era a principal riqueza do país e sustentava o poder dos fazendeiros paulistas.",
+    "a Corte já estava instalada no Rio de Janeiro e tinha criado a imprensa e as escolas."
+   ],
+   "a": 2,
+   "hint": "Releia “Século XVIII: ouro, cidades e conjurações”.",
+   "why": "Ideias iluministas, camadas médias urbanas mais densas e a crise do ouro abalaram o domínio lusitano. Igualdade, Liberdade e Fraternidade eram lidas, no Brasil, como desejo de independência."
+  },
+  {
+   "ctx": "Durante a Primeira Guerra Mundial (1914-1918), o Brasil teve dificuldade de importar produtos manufaturados. Fábricas nacionais cresceram, e o número de operários aumentou.",
+   "q": "Esse processo ajuda a entender, nas décadas seguintes, o surgimento",
+   "o": [
+    "de um regime baseado apenas na grande propriedade escravista e no trabalho forçado dos africanos.",
+    "do ideal republicano, já que a República só foi proclamada depois do ano de 1920.",
+    "da Corte portuguesa no Rio de Janeiro, que criou os primeiros ministérios e escolas.",
+    "de elites urbanas nacionalistas e de operários de influência anarquista.",
+    "da Companhia de Jesus como principal responsável pela educação no país."
+   ],
+   "a": 3,
+   "hint": "Releia “A República Velha, a indústria e os anos 1920”.",
+   "why": "A substituição de importações impulsionou a indústria e a classe operária, influenciada pelo anarquismo dos imigrantes europeus. As elites burguesas urbanas adotaram uma visão nacionalista, em contraponto às elites agrárias europeizadas."
+  }
+ ],
+ "trinta": [
+  {
+   "ctx": "Em uma reunião de condomínio, um conselheiro diz: “Aqui a gente resolve tudo no abraço. Se o vizinho é meu amigo, não vou cobrar a taxa dele, e pronto”. Outro conselheiro o chama de “um homem cordial”, como elogio à sua gentileza.",
+   "q": "Na perspectiva de Sérgio Buarque de Holanda, o termo “cordial”",
+   "o": [
+    "designa a pessoa educada e gentil, que trata todos com respeito e imparcialidade.",
+    "quer dizer o contrário de emocional, pois o homem cordial age sempre pela razão fria.",
+    "indica o predomínio do coração sobre a razão e a confusão entre público e privado.",
+    "refere-se aos políticos honestos, que não aceitam favores de amigos nem de parentes próximos.",
+    "descreve apenas os imigrantes europeus, que chegaram ao Brasil no século XIX."
+   ],
+   "a": 2,
+   "hint": "Releia “Sérgio Buarque de Holanda: o homem cordial”.",
+   "why": "Cordial vem de cor, coração: é o indivíduo dominado por impulsos e paixões, que predominam sobre a ação racional. Isso leva a tratar o espaço público como extensão das relações pessoais, e não a ser “gentil”."
+  },
+  {
+   "ctx": "Um relatório internacional diz que países periféricos estão “atrasados” e que, para se desenvolver, devem repetir as etapas já vividas pelos países ricos, na mesma ordem.",
+   "q": "Celso Furtado contestaria essa ideia, pois para ele o subdesenvolvimento",
+   "o": [
+    "é uma etapa obrigatória e natural pela qual todas as nações precisam passar um dia.",
+    "decorre das relações internacionais, e não é etapa obrigatória.",
+    "resulta apenas do clima dos trópicos e das dificuldades de sobrevivência na América Latina.",
+    "só pode ser superado pela cópia fiel das políticas dos países mais desenvolvidos.",
+    "foi resolvido pelo governo JK, que eliminou as desigualdades regionais do país."
+   ],
+   "a": 1,
+   "hint": "Releia “Anos 1940 e 1950: a maioridade”.",
+   "why": "Em Formação econômica do Brasil, Furtado interpreta o subdesenvolvimento como produto das relações internacionais, e não como etapa obrigatória. A atuação na Cepal e nos governos JK e Jango uniu teoria e prática."
+  },
+  {
+   "ctx": "Uma empresa contrata um sociólogo para treinar funcionários a aceitar metas e regras sem questioná-las. Uma associação de bairro convida outra socióloga para ajudar moradores a investigar por que faltam serviços públicos em sua região.",
+   "q": "As duas situações se aproximam, respectivamente, de",
+   "o": [
+    "uma sociologia da ação social e de uma sociologia do sistema social vigente.",
+    "sociologia do sistema, que conforma, e da ação, que forma consciência crítica.",
+    "uma sociologia estruturalista e de uma sociologia funcionalista surgida nos anos 1950.",
+    "duas sociologias do sistema, pois ambas servem a interesses empresariais e estatais.",
+    "duas sociologias da ação, pois ambas transformam a realidade de modo imediato."
+   ],
+   "a": 1,
+   "hint": "Releia “Ruptura e século XXI”.",
+   "why": "Como ciência administrativa ou “adestramento” de cidadãos, a Sociologia conformaria as pessoas aos interesses dominantes. Já a sociologia da ação social busca formar uma consciência crítica e transformar a realidade."
+  }
+ ]
+};
+const OPEN = {
+ "cultura": {
+  "q": "Por que, para Alfredo Bosi, a cultura brasileira é plural, mas não caótica? Cite dois fatores da pluralidade e explique por que Carlos Nelson Coutinho diz que ela deve ser entendida em relação à ordem econômica.",
+  "g": "Uma boa resposta traz: (1) não existe cultura homogênea; a cultura é um “efeito de sentido” de múltiplas interações e oposições no tempo e no espaço, e a pluralidade se liga à diversidade, não ao caos (a impressão de caos vem do show da civilização de massa); (2) dois fatores, como as matrizes ibérica, indígena e africana, as imigrações externas e internas, a dimensão continental e os regionalismos; (3) Coutinho: o Brasil emerge na época do capital mercantil e da criação de um mercado mundial, e por isso a análise da cultura exige olhar para a diversidade e para a relação com a ordem econômica."
+ },
+ "massa": {
+  "q": "Livros e bibliotecas são apontados como possibilidade de resistência à indústria cultural. Explique por que, apoiando-se em dois dados de Retratos da leitura no Brasil, e diga de que modo o enraizamento também resiste à padronização.",
+  "g": "Uma boa resposta mostra: (1) livros e bibliotecas oferecem conteúdos que não se encontram nas redes, na TV, nos portais ou no streaming; (2) dados possíveis: média de cinco livros por ano e 52% de leitores (França: 88% e 21 livros); 24% gostam de ler contra 62% que preferem o WhatsApp e 67% a TV; 68% não frequentam bibliotecas, mas 96% de quem frequenta se dizem bem atendidos; 82% dos leitores queriam ler mais e os professores são os maiores influenciadores; (3) enraizamento: participação ativa em uma coletividade que conserva sua tradição, sem xenofobia nem isolamento, protegendo a cultura da dominação e da padronização."
+ },
+ "religiao": {
+  "q": "Explique, com suas palavras, a expressão “negócio da fé” e mostre como ela se liga à disputa pela fé e à indústria cultural. Dê um exemplo atual.",
+  "g": "Uma boa resposta explica que as religiões institucionalizadas buscam conquistar e garantir mais fiéis (seu público-alvo, os “fiéis consumidores”) e, para isso, usam jornais, revistas, internet, rádio e TV; os meios de comunicação, por sua vez, faturam muito com esse movimento de consumo da fé. Isso integra a religião à lógica da indústria cultural. Exemplos aceitáveis: programas e transmissões religiosas patrocinados, filmes de conteúdo religioso (como Nada a perder e Os dez mandamentos), canais e perfis de igrejas nas redes, lives de celebrações."
+ },
+ "colonia": {
+  "q": "Por que a crise das oligarquias exigia, nos anos 1920, uma análise científica da sociedade brasileira? Cite dois acontecimentos de 1922 e explique a mudança de postura das elites urbanas em relação às elites agrárias.",
+  "g": "Uma boa resposta lembra que a República Velha mantinha a desigualdade do regime oligárquico (Política dos Governadores, “Café com Leite”, voto de cabresto), enquanto a industrialização (impulsionada pela substituição de importações na Primeira Guerra) fazia crescer a burguesia urbana e a classe operária. Eventos de 1922: Semana de Arte Moderna, fundação do PCB e o movimento tenentista. As elites burguesas urbanas adotaram uma visão nacionalista, em contraponto à postura europeizada das elites agrárias tradicionais, o que fortaleceu o modernismo. A crise das oligarquias, portanto, pedia explicações científicas sobre o Brasil real."
+ },
+ "trinta": {
+  "q": "Compare as leituras do Brasil de Gilberto Freyre, Sérgio Buarque de Holanda e Caio Prado Júnior. O que cada um destaca na formação do país e qual é o contexto dos anos 1930 que torna possível essa produção?",
+  "g": "Uma boa resposta traz: Freyre (Casa-Grande & Senzala, 1933): mestiçagem, síntese de culturas regionais, papel do negro, colonizador português mestiço, tese associada ao mito da democracia racial; Buarque de Holanda (Raízes do Brasil, 1936): o “ser brasileiro”, o tipo ideal de Weber, o homem cordial e a confusão entre público e privado, crítica ao elitismo das oligarquias; Caio Prado Júnior (Formação do Brasil Contemporâneo, 1942): interpretação marxista, relações capitalistas e contradições de classe desde a colonização. Contexto: Revolução de 30 e o estudo do “Brasil concreto”; Sociologia no currículo (1931), ELSP (1933), USP (1934); fim da hegemonia do regime dos coronéis."
+ }
+};
+
+const KEY='caderno-soc-4bim';
+let state={}; try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{} }catch(e){ state={} }
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(state)) }catch(e){} };
+const el=(tag,cls,html)=>{const n=document.createElement(tag); if(cls) n.className=cls; if(html!=null) n.innerHTML=html; return n};
+const L='ABCDE';
+
+function renderQuiz(unit){
+  const host=document.querySelector(`[data-quiz="${unit}"]`); host.innerHTML='';
+  const score=el('p','score'); host.appendChild(score);
+  const done=(state[unit]&&state[unit].done)||{};
+  const upd=()=>{ const n=Object.keys(done).length, t=QUIZ[unit].length;
+    score.textContent=`${n} de ${t} questões resolvidas`; state[unit]=state[unit]||{}; state[unit].done=done; save(); progress(); };
+  QUIZ[unit].forEach((it,i)=>{
+    const box=el('div','ex');
+    box.appendChild(el('p','eyebrow',`Questão ${i+1}`));
+    box.appendChild(el('p','ctx',it.ctx));
+    box.appendChild(el('p','q',it.q));
+    const opts=el('div','opts'); const fb=el('div','fb'); fb.hidden=true; fb.setAttribute('role','status');
+    const lock=()=>{ [...opts.children].forEach((b,j)=>{ b.disabled=true; if(j===it.a) b.classList.add('right') });
+      fb.className='fb ok'; fb.innerHTML=`<strong>Correta: ${L[it.a]}.</strong> ${it.why}`; fb.hidden=false; };
+    it.o.forEach((t,j)=>{
+      const b=el('button','opt',`<b>${L[j]})</b><span>${t}</span>`); b.type='button'; b.id=`${unit}-q${i}-o${j}`;
+      b.addEventListener('click',()=>{
+        if(j===it.a){ done[i]=1; lock(); upd(); }
+        else{ b.classList.add('wrong'); b.disabled=true; fb.className='fb no';
+          fb.innerHTML=`<strong>Ainda não.</strong> ${it.hint} Depois tente outra alternativa.`; fb.hidden=false; }
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(fb); host.appendChild(box);
+    if(done[i]) lock();
+  });
+  const reset=el('button','btn ghost','Refazer os exercícios desta unidade'); reset.type='button'; reset.id=`${unit}-reset`;
+  reset.addEventListener('click',()=>{ state[unit]=Object.assign({},state[unit],{done:{}}); save(); renderQuiz(unit); });
+  const r=el('div','row'); r.appendChild(reset); host.appendChild(r);
+  upd();
+}
+
+function renderOpen(unit){
+  const host=document.querySelector(`[data-open="${unit}"]`); const it=OPEN[unit];
+  const box=el('div','ex');
+  box.appendChild(el('p','eyebrow','Questão escrita'));
+  const lab=el('label','q',it.q); lab.htmlFor=`${unit}-draft`; box.appendChild(lab);
+  const ta=el('textarea'); ta.id=`${unit}-draft`; ta.placeholder='Escreva sua resposta aqui.'; ta.value=(state[unit]&&state[unit].draft)||'';
+  ta.addEventListener('input',()=>{ state[unit]=state[unit]||{}; state[unit].draft=ta.value; save(); });
+  box.appendChild(ta);
+  const row=el('div','row');
+  const show=el('button','btn','Ver resposta comentada'); show.type='button'; show.id=`${unit}-show`;
+  const copy=el('button','btn ghost','Copiar minha resposta'); copy.type='button'; copy.id=`${unit}-copy`;
+  const msg=el('span','small'); msg.setAttribute('role','status');
+  row.append(show,copy,msg); box.appendChild(row);
+  const g=el('div','fb ok',`<strong>O que uma boa resposta traz.</strong> ${it.g}`); g.hidden=true; box.appendChild(g);
+  show.addEventListener('click',()=>{ g.hidden=!g.hidden; show.textContent=g.hidden?'Ver resposta comentada':'Ocultar resposta comentada'; });
+  copy.addEventListener('click',()=>{
+    if(!ta.value.trim()){ msg.textContent='Escreva sua resposta antes de copiar.'; return; }
+    const fallback=()=>{ ta.focus(); ta.select(); msg.textContent='Texto selecionado. Use Ctrl+C (ou “Copiar”) para copiar.'; };
+    try{ navigator.clipboard.writeText(ta.value).then(()=>{ msg.textContent='Copiado. Agora é só colar na mensagem para o professor.'; },fallback); }catch(e){ fallback(); }
+  });
+  box.appendChild(el('p','small','O rascunho fica salvo neste aparelho. Para entregar, copie o texto e envie ao professor pelo canal combinado.'));
+  host.appendChild(box);
+}
+
+function progress(){
+  document.querySelectorAll('[data-prog]').forEach(s=>{
+    const u=s.dataset.prog, t=QUIZ[u].length, n=Object.keys((state[u]&&state[u].done)||{}).length;
+    s.textContent = n===0 ? `${t} exercícios` : (n===t ? 'concluída' : `${n} de ${t}`);
+    s.classList.toggle('done',n===t);
+  });
+}
+
+const VIEWS=["inicio", "cultura", "massa", "religiao", "colonia", "trinta"];
+function route(){
+  let h=(location.hash||'').replace('#',''); if(!VIEWS.includes(h)) h='inicio';
+  document.querySelectorAll('.view').forEach(v=>{ v.hidden = v.id!==h; });
+  document.querySelectorAll('.tabs a').forEach(a=>{
+    if(a.getAttribute('href')==='#'+h){ a.setAttribute('aria-current','page'); a.scrollIntoView({block:'nearest',inline:'center'}); }
+    else a.removeAttribute('aria-current'); });
+  window.scrollTo(0,0);
+}
+Object.keys(QUIZ).forEach(u=>{ renderQuiz(u); renderOpen(u); });
+progress(); route();
+window.addEventListener('hashchange',route);
+</script>
+
+</body>
+</html>
